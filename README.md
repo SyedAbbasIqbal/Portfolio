@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Syed Abbas Iqbal K - Portfolio
 
 Plain HTML + CSS + JS. No build step, no npm.
@@ -29,3 +30,6 @@ On Netlify, use a `_headers` file with the same values. Turn on 2-step verificat
 - Empty `repo` / `demo` links hide their buttons.
 - Skill tiles show initials. To use logos, save SVGs in `assets/icons/` and set `icon` in `data.js`.
 - The CSP in `vercel.json` blocks inline scripts and styles, so keep code in the .js and .css files.
+=======
+# Portfolio
+>>>>>>> fbaf9bfd1e9bb5cba5699daca1ee42fb97b2aad5
