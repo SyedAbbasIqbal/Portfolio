@@ -1,0 +1,215 @@
+/* ==========================================================
+   1. THEME COLORS  (edit colors here only)
+   ========================================================== */
+:root{
+  --bg:#171717; --card:#1f1f1f; --text:#fff; --muted:#b4ada1; --ink:#171717;
+  --accent:#C8A96B; --tg1:#C8A96B; --tg2:#E8DFD0;
+  --gradient:linear-gradient(135deg,#C8A96B,#E8DFD0);
+  --line:rgba(200,169,107,.28); --glow:rgba(200,169,107,.28); --grid:rgba(200,169,107,.07);
+  --font-head:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --nav-h:64px;
+}
+[data-theme=light]{
+  --bg:#fff; --card:rgba(232,223,208,.4); --text:#171717; --muted:#5d574d;
+  --accent:#8A6A24; --tg1:#8A6A24; --tg2:#C8A96B;
+  --line:rgba(138,106,36,.32); --glow:rgba(138,106,36,.22); --grid:rgba(138,106,36,.07);
+}
+
+/* ==========================================================
+   2. BASE  (reset, body, text)
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;font:400 1rem/1.65 var(--font-body);color:var(--text);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;overflow-x:hidden}
+img{
+    
+
+
+    bottom:0px;
+    right: 0px;
+    transition: transform 0.5s ease-in-out;
+    transform: scale(1.00);
+}   
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0}
+p{margin:0 0 1rem}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.grad{background:linear-gradient(135deg,var(--tg1),var(--tg2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ==========================================================
+   3. LAYOUT  (container, sections, grids)
+   ========================================================== */
+.container{width:min(1120px,100% - 2rem);margin-inline:auto}
+.section{padding:4.5rem 0}
+.section__head{margin-bottom:2rem}
+.section__title{font-size:clamp(1.8rem,5vw,2.6rem);display:inline-block}
+.grid-3,.certs,.info-row,.about,.about__side,.contact{display:grid;gap:1.25rem}
+
+/* ==========================================================
+   4. BUTTONS, CARDS, PILLS, FORM FIELDS
+   ========================================================== */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.6rem 1.4rem;border-radius:12px;
+  border:1px solid var(--line);background:none;color:var(--text);font:600 .95rem var(--font-body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn--primary{background:var(--gradient);color:var(--ink);border-color:transparent}
+.btn--dashed{border-style:dashed;width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.5rem;transition:box-shadow .25s,border-color .25s}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{display:inline-block;padding:.2rem .75rem;border:1px solid var(--line);border-radius:999px;font:.78rem var(--font-mono);color:var(--muted)}
+.input{width:100%;min-height:44px;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+textarea.input{min-height:140px;resize:vertical}
+.meta{color:var(--muted);font-size:.92rem;margin:.25rem 0 1rem}
+.checks{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.5rem}
+.checks li{display:flex;gap:.6rem}
+.checks li::before{content:"✓";color:var(--accent);font-weight:700}
+@media (hover:hover){
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow)}
+  .card:hover{box-shadow:0 0 28px var(--glow);border-color:var(--accent)}
+}
+
+/* ==========================================================
+   5. NAVBAR
+   ========================================================== */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.6rem;height:var(--nav-h);padding:0 1rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav__logo{margin-right:auto;font:700 1.25rem var(--font-head);text-decoration:none}
+.nav__links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;padding:.5rem 1rem 1rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav__links.open{display:flex}
+.nav__links a{display:flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.nav__links a.active{color:var(--accent)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font-size:1.1rem;cursor:pointer}
+
+/* ==========================================================
+   6. HERO  (text left, circular photo right)
+   ========================================================== */
+.hero{padding-top:2.5rem}
+.hero__grid{display:grid;gap:2rem;align-items:center}
+.hero__hi{color:var(--accent);font:.95rem var(--font-mono);margin-bottom:.5rem}
+.hero__name{font-size:clamp(2.2rem,8vw,4rem)}
+.hero__role{font:500 clamp(1.2rem,4vw,1.7rem) var(--font-head);margin:.6rem 0 1rem}
+.caret{display:inline-block;width:2px;height:1.1em;margin-left:3px;vertical-align:-.15em;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chips{margin-bottom:1rem}
+.hero__intro{color:var(--muted);max-width:52ch}
+.hero__actions,.socials{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero__actions{margin:1.5rem 0 1rem}
+.hero__photo{order:-1;justify-self:center}
+.hero__photo-ring{width:min(220px,60vw);aspect-ratio:1;padding:5px;border-radius:50%;background:var(--gradient);box-shadow:0 0 48px var(--glow)}
+.hero__photo-ring .photo-frame img{transition:transform .5s ease}
+@media (hover:hover){.hero__photo-ring:hover .photo-frame img{transform:scale(1.05)}} /* gentle zoom, stays inside the circle */
+.photo-frame{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg)}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-fallback{display:none;place-items:center;width:100%;height:100%;font:700 3rem var(--font-head);color:var(--accent)}
+.no-photo img{display:none}
+.no-photo .photo-fallback{display:grid}
+.info-row{margin-top:3rem}
+.info-card small{display:block;color:var(--accent);font:.8rem var(--font-mono)}
+.info-card strong{display:block;font:600 1.1rem var(--font-head)}
+.info-card span{color:var(--muted);font-size:.9rem}
+
+/* ==========================================================
+   7. ABOUT  (small photo, no hover effect)
+   ========================================================== */
+.about__head{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.about__photo{flex:none;width:112px;aspect-ratio:1;padding:3px;border-radius:50%;background:var(--gradient)}
+.about__photo .photo-fallback{font-size:1.6rem}
+.stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.5rem}
+.stats strong{display:block;font:700 2rem var(--font-head);color:var(--accent)}
+.stats span{color:var(--muted);font-size:.85rem}
+.list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.6rem}
+.list li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);text-align:right}
+.list span{color:var(--muted);text-align:left}
+
+/* ==========================================================
+   8. SKILLS  (tabs, search, tiles)
+   ========================================================== */
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.75rem}
+.tab{flex:none;min-height:44px;padding:0 1.1rem;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font:500 .9rem var(--font-body);cursor:pointer}
+.tab.active{background:var(--gradient);color:var(--ink);border-color:transparent}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.25rem}
+.skill{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.1rem .5rem;text-align:center}
+.skill__icon{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--gradient);color:var(--ink);font:700 1rem var(--font-head)}
+.skill__icon img{width:28px;height:28px}
+.empty{grid-column:1/-1;color:var(--muted);text-align:center}
+
+/* ==========================================================
+   9. EXPERIENCE  (timeline)
+   ========================================================== */
+.timeline{position:relative;padding-left:1.5rem}
+.timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--tg1),var(--tg2))}
+.timeline__item{position:relative}
+.timeline__item::before{content:"";position:absolute;left:-1.5rem;top:1.7rem;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* ==========================================================
+   10. PROJECTS + DETAILS POPUP
+   ========================================================== */
+.project{display:flex;flex-direction:column;gap:.5rem}
+.project h3{font-size:1.35rem}
+.project .pills{margin-top:auto}
+.project__type{color:var(--accent);font:.8rem var(--font-mono)}
+.project__actions{display:grid;gap:.6rem;margin-top:.5rem}
+.modal{width:min(720px,100%);max-height:100%;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text)}
+.modal::backdrop{background:rgba(0,0,0,.72)}
+.modal__body{padding:1.5rem}
+.modal h4{margin:1.5rem 0 .5rem;color:var(--accent);font:600 .9rem var(--font-mono)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:.85rem var(--font-mono)}
+.flow span:not(.arrow){padding:.4rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.arrow{color:var(--accent)}
+.modal__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+
+/* ==========================================================
+   11. CERTIFICATIONS
+   ========================================================== */
+.cert{display:flex;gap:1rem}
+.cert__icon{color:var(--accent);font-size:1.5rem;line-height:1}
+.cert h3{font-size:1.15rem}
+
+/* ==========================================================
+   12. CONTACT  (details + form)
+   ========================================================== */
+.contact__rows{display:grid;gap:1rem;margin-top:1.25rem}
+.contact__rows a{display:block;text-decoration:none}
+.contact__rows small{display:block;color:var(--muted)}
+.form{gap:1rem}
+.field{display:grid;gap:.35rem}
+.field label{font-size:.9rem;color:var(--muted)}
+.hp{position:absolute;left:-9999px;opacity:0}
+.status{min-height:1.5em;margin:0;font-weight:500}
+.status.ok{color:var(--accent)}
+.status.err{color:#ff8a75}
+
+/* ==========================================================
+   13. FOOTER + BACK TO TOP
+   ========================================================== */
+.footer{padding:2.5rem 1rem;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+.footer p{margin:0}
+.to-top{position:fixed;right:1rem;bottom:1rem;width:48px;height:48px;border:0;border-radius:50%;background:var(--gradient);color:var(--ink);font-size:1.3rem;cursor:pointer;box-shadow:0 0 20px var(--glow);opacity:0;pointer-events:none;transition:opacity .25s}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* ==========================================================
+   14. RESPONSIVE  (mobile first: phone, then tablet, then desktop)
+   ========================================================== */
+@media (max-width:640px){
+  .modal{width:100%;height:100%;max-height:none;border:0;border-radius:0}  /* popup is full screen on phones */
+}
+@media (min-width:641px){
+  .grid-3,.certs,.info-row{grid-template-columns:repeat(2,1fr)}
+  .skills-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:1025px){
+  .nav__toggle{display:none}
+  .nav__links{display:flex;position:static;flex-direction:row;gap:1.4rem;padding:0;border:0}
+  .hero__grid{grid-template-columns:1.2fr .8fr}
+  .hero__photo{order:0}
+  .hero__photo-ring{width:320px}
+  .grid-3,.info-row{grid-template-columns:repeat(3,1fr)}
+  .skills-grid{grid-template-columns:repeat(5,1fr)}
+  .about{grid-template-columns:1.6fr 1fr}
+  .contact{grid-template-columns:1fr 1.5fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
